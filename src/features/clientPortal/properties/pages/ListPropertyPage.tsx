@@ -11,7 +11,7 @@ import CustomDropdown from "@/shared/components/CustomDropdown";
 import Navbar from "@/shared/components/Layout/Navbar";
 import Footer from "@/shared/components/Layout/Footer";
 import { FiCheckCircle, FiClock, FiShield } from "react-icons/fi";
-import { hasAgentSession } from "@/shared/lib/agentSession";
+import { hasListerSession } from "@/shared/lib/listerSession";
 
 const LISTER_ROLE_OPTIONS = [
   { label: "Real Estate Agent / Broker", value: "Real Estate Agent" },
@@ -32,7 +32,7 @@ const LISTING_PURPOSE_OPTIONS = [
 
 const ListPropertyPage: React.FC = () => {
   const { isAuthenticated } = useAuthStore();
-  const hasAgentToken = hasAgentSession();
+  const hasAgentToken = hasListerSession();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -137,7 +137,7 @@ const ListPropertyPage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Approving it in SabiFlow invites them to the agent portal
+      // Approving it in SabiFlow invites them to the lister portal
       const reply = await requestsAPI.agentApplication(
         {
           name: name.trim(),
@@ -201,9 +201,9 @@ const ListPropertyPage: React.FC = () => {
     Boolean(listingPurpose) &&
     Boolean(location.trim());
 
-  const agentPortalHref = hasAgentToken ? "/agent" : "/agent/login";
-  const agentPortalLabel = hasAgentToken ? "Go to agent portal" : "Sign in to agent portal";
-  const agentPortalButtonClass =
+  const listerPortalHref = hasAgentToken ? "/listers" : "/listers/login";
+  const listerPortalLabel = hasAgentToken ? "Go to lister portal" : "Sign in to lister portal";
+  const listerPortalButtonClass =
     "inline-flex w-full items-center justify-center rounded-lg bg-[#703BF7] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5c2fe0] dark:bg-brand-light dark:text-black dark:hover:bg-[#a886ff]";
 
   const renderAgentPortalMobileBar = () => (
@@ -217,8 +217,8 @@ const ListPropertyPage: React.FC = () => {
             Manage listings, visits, leads, and your profile.
           </p>
         </div>
-        <Link to={agentPortalHref} className={`${agentPortalButtonClass} sm:w-auto`}>
-          {agentPortalLabel}
+        <Link to={listerPortalHref} className={`${listerPortalButtonClass} sm:w-auto`}>
+          {listerPortalLabel}
         </Link>
       </div>
     </div>
@@ -402,10 +402,10 @@ const ListPropertyPage: React.FC = () => {
                 Already approved as an agent?
               </p>
               <p className="mb-4 text-sm leading-6 text-gray-600 dark:text-gray-400">
-                Open the agent portal to manage listings, visits, leads, and your profile.
+                Open the lister portal to manage listings, visits, leads, and your profile.
               </p>
-              <Link to={agentPortalHref} className={agentPortalButtonClass}>
-                {agentPortalLabel}
+              <Link to={listerPortalHref} className={listerPortalButtonClass}>
+                {listerPortalLabel}
               </Link>
             </div>
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1A1A1A]">
