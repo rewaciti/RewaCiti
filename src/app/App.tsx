@@ -98,6 +98,14 @@ function App() {
           <Route path="/agent/earnings/*" element={<AgentEarningsPage />} />
           <Route path="/agent/profile" element={<AgentProfilePage />} />
           <Route path="/agent/*" element={<AgentDashboardPage />} />
+          <Route path="/agents/login" element={<AgentLoginPage />} />
+          <Route path="/agents/forgot-password" element={<AgentForgotPasswordPage />} />
+          <Route path="/agents/listings/*" element={<AgentListingsPage />} />
+          <Route path="/agents/leads/*" element={<AgentLeadsPage />} />
+          <Route path="/agents/visits/*" element={<AgentVisitsPage />} />
+          <Route path="/agents/earnings/*" element={<AgentEarningsPage />} />
+          <Route path="/agents/profile" element={<AgentProfilePage />} />
+          <Route path="/agents/*" element={<AgentDashboardPage />} />
           <Route path="/AllComments" element={<AllComments />} />
           <Route path="/AllFAQs" element={<AllFAQs />} />
           <Route path="/About" element={<About />} />
