@@ -122,7 +122,7 @@ const ReportAgentModal: React.FC<ReportAgentModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      // The report goes on the agent's record, alongside the listing
+      // The report goes on the lister's record, alongside the listing
       const reply = await requestsAPI.agentReport(
         {
           propertyId: property.id,
@@ -171,14 +171,14 @@ const ReportAgentModal: React.FC<ReportAgentModalProps> = ({
             <div>
             <Dialog.Title className="text-xl font-semibold dark:text-white text-gray-900 flex items-center gap-2">
               <FiAlertTriangle className="text-red-500" />
-              Report Agent
+              Report Lister
             </Dialog.Title>
               <p className="property-dialog-subtitle mt-1 text-sm text-gray-600 dark:text-gray-400">
                 {property.name}
               </p>
             </div>
             <Dialog.Description className="sr-only">
-              Report an agent for unprofessional behavior or suspected scams
+              Report a lister for unprofessional behavior or suspected scams
               related to {property.name}.
             </Dialog.Description>
             <Dialog.Close asChild>
@@ -279,7 +279,7 @@ const ReportAgentModal: React.FC<ReportAgentModalProps> = ({
             </div>
 
             <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-xs text-red-500">
-              Reporting an agent is a serious matter. We will review your report
+              Reporting a lister is a serious matter. We will review your report
               and take appropriate action.
             </div>
 

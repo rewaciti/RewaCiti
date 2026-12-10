@@ -29,20 +29,20 @@ const Terms = () => {
           <h2 className="text-xl font-semibold mb-2">1. Introduction</h2>
           <p>
             RewaCiti is a digital real estate platform designed to connect users
-            with verified property agents and facilitate secure property
+            with verified property listers and facilitate secure property
             interactions. By accessing or using this platform, you acknowledge
             that you have read, understood, and agreed to be bound by these Terms
             of Use, including all applicable policies and procedures.
           </p>
         </section>
 
-        {/* 2 AGENT ACCOUNT & VERIFICATION */}
+        {/* 2 LISTER ACCOUNT & VERIFICATION */}
         <section className="bg-white/90 dark:bg-[#1A1A1A] border rounded-xl p-6 mb-4">
           <h2 className="text-xl font-semibold mb-2">
-            2. Agent Accounts & Verification
+            2. Lister Accounts & Verification
           </h2>
           <p>
-            Only duly verified agents are permitted to list properties on the
+            Only duly verified listers are permitted to list properties on the
             platform. Applicants must provide accurate, complete, and up-to-date
             information, including identity documentation and supporting
             materials required for verification.
@@ -50,7 +50,7 @@ const Terms = () => {
           <p className="mt-2">
             Verification is conducted at our discretion and may take up to{" "}
             <strong>24–48 hours</strong>. RewaCiti reserves the right to approve,
-            reject, or revoke any agent application without prior notice.
+            reject, or revoke any lister application without prior notice.
           </p>
         </section>
 
@@ -78,9 +78,9 @@ const Terms = () => {
             4. Property Management & Permissions
           </h2>
           <p>
-            Agents retain control solely over properties they have submitted and
+            Listers retain control solely over properties they have submitted and
             do not have access to modify or manage listings created by other
-            agents.
+            listers.
           </p>
           <p className="mt-2">
             Deleted listings will be temporarily withdrawn from public view and
@@ -96,15 +96,15 @@ const Terms = () => {
           </h2>
 
           <p>
-            Each agent sets their own visitation fee. Any visitation fee
-            charged covers the agent&apos;s time and is normally paid once per
+            Each lister sets their own visitation fee. Any visitation fee
+            charged covers the lister&apos;s time and is normally paid once per
             agreed visitation session, not per property visited. Applicable
             fees will be shown at the point of booking.
           </p>
 
           <p className="mt-2">
             A separate <strong>₦500 RewaCiti service charge</strong> is added
-            to the agent&apos;s visitation fee. This charge is non-refundable,
+            to the lister&apos;s visitation fee. This charge is non-refundable,
             including if a problem occurs with the booking or visitation.
           </p>
 
@@ -113,15 +113,15 @@ const Terms = () => {
             visitation fee and service charge first to confirm their commitment
             to the visit. Transportation is not included in the visitation fee;
             the customer is responsible for transportation expenses. The
-            customer and agent will discuss and agree on transportation
+            customer and lister will discuss and agree on transportation
             arrangements on-site.
           </p>
 
           <p className="mt-2">
             The number of properties a customer may visit is not subject to a
-            universal limit. The customer and agent will agree on-site, taking
-            into account the agent&apos;s rules, availability, and time. For
-            example, an agent may allow three or four properties in a session;
+            universal limit. The customer and lister will agree on-site, taking
+            into account the lister&apos;s rules, availability, and time. For
+            example, a lister may allow three or four properties in a session;
             any additional visits depend on availability and mutual agreement.
           </p>
 
@@ -133,7 +133,7 @@ const Terms = () => {
 
           <p className="mt-2">
             The visitation fee and service charge are paid at booking. On-site,
-            the customer and agent must agree on transportation arrangements
+            the customer and lister must agree on transportation arrangements
             and the number of properties to visit before proceeding with those
             arrangements.
           </p>
@@ -170,12 +170,12 @@ const Terms = () => {
 
           <p className="mt-2">
             Any form of misconduct, misrepresentation, or unethical behavior by
-            an agent must be reported through the designated reporting channels
+            a lister must be reported through the designated reporting channels
             on the platform.
           </p>
 
           <p className="mt-2">
-            Agents found to be in violation of platform policies may be subject
+            Listers found to be in violation of platform policies may be subject
             to sanctions including <strong>account suspension, restriction, or
             permanent termination</strong>.
           </p>
@@ -189,15 +189,15 @@ const Terms = () => {
 
           <p className="mt-2">
             Property visits can be booked for any available time and are subject
-            to the agent&apos;s confirmation. You can reschedule a visit from
+            to the lister&apos;s confirmation. You can reschedule a visit from
             your account before the agreed time.
           </p>
 
           <h3 className="mt-4 text-lg font-semibold">
-            Agent Availability and Agreed Visitation Time
+            Lister Availability and Agreed Visitation Time
           </h3>
           <p className="mt-2">
-            The requested visitation time is subject to the agent&apos;s
+            The requested visitation time is subject to the lister&apos;s
             availability and must be confirmed. Any cancellation or request to
             reschedule must be made at least <strong>2 hours before</strong>{" "}
             the agreed visitation time.
@@ -205,7 +205,7 @@ const Terms = () => {
 
           <p className="mt-2">
             Payments are generally non-refundable. Where failure of service is
-            attributable to the platform or agent (e.g., agent absence or
+            attributable to the platform or lister (e.g., lister absence or
             inaccurate property availability), eligible fees may be refunded;
             however, the ₦500 RewaCiti service charge is non-refundable in all
             cases.

@@ -382,7 +382,7 @@ const PropertyPaymentModal: React.FC<PropertyPaymentModalProps> = ({
                 </div>
 
                 <p className="text-center text-sm leading-6 text-gray-700 dark:text-gray-300">
-                  Once your payment is confirmed, a verified agent will be assigned and our team
+                  Once your payment is confirmed, a verified property representative will be assigned and our team
                   will contact you within{" "}
                   <span className="font-semibold text-[#703BF7] dark:text-brand-light">24 hours</span>{" "}
                   to schedule a meeting for necessary documentation and activities.

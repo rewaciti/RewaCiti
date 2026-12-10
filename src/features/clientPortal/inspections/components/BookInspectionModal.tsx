@@ -210,7 +210,7 @@ const BookInspectionModal = ({ property, open, onOpenChange }: BookInspectionMod
     setSubmitting(true);
     const when = formatVisit(visitDate, visitTime);
     const confirmation = visitRules?.confirmation === "team_confirms"
-      ? `We'll confirm your visit on ${when} once the agent is available.`
+      ? `We'll confirm your visit on ${when} once the lister is available.`
       : `Your visit is booked for ${when}.`;
 
     try {
@@ -313,7 +313,7 @@ const BookInspectionModal = ({ property, open, onOpenChange }: BookInspectionMod
               <section className="flex min-h-16 items-center justify-between gap-4 rounded-md border border-gray-200 px-[13px] py-[11px] dark:border-white/15">
                 <div className="grid gap-[3px]">
                   <strong className="text-[13px] font-medium">Visit type</strong>
-                  <span className="text-[11px] text-gray-500 dark:text-neutral-400">In person or a video call with the agent.</span>
+                  <span className="text-[11px] text-gray-500 dark:text-neutral-400">In person or a video call with the lister.</span>
                 </div>
                 <div className="flex shrink-0 gap-1 rounded-full bg-gray-100 p-1 dark:bg-[#101010]">
                   <button
@@ -426,7 +426,7 @@ const BookInspectionModal = ({ property, open, onOpenChange }: BookInspectionMod
 
               <section className="rounded-lg border border-gray-200 p-3.5 text-xs leading-relaxed text-gray-600 dark:border-white/15 dark:text-gray-400">
                 <p className="m-0">
-                  This booking is for the agent&apos;s time, not the property itself. It does not reserve, hold, or buy the property. No visitor count is needed. The fee covers the agent&apos;s time only; transportation is not included.
+                  This booking is for the lister&apos;s time, not the property itself. It does not reserve, hold, or buy the property. No visitor count is needed. The fee covers the lister&apos;s time only; transportation is not included.
                   {serviceCharge > 0 && ` It includes a ₦${serviceCharge.toLocaleString()} service charge that isn't refundable.`}
                   {" "}See the{" "}
                   <Link to="/terms" target="_blank" rel="noreferrer" className={linkClass}>Terms &amp; Conditions</Link>

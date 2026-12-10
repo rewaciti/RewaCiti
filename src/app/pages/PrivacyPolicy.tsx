@@ -32,7 +32,7 @@ const PrivacyPolicy = () => {
           <p>
             This Privacy Policy governs how RewaCiti collects, processes, and
             protects personal data across its platform. It applies to all users,
-            including property seekers, verified agents, and general visitors
+            including property seekers, verified listers, and general visitors
             interacting with our services.
           </p>
         </section>
@@ -51,7 +51,7 @@ const PrivacyPolicy = () => {
             <li>Account credentials</li>
           </ul>
 
-          <p className="font-medium">Verification Data (Agents)</p>
+          <p className="font-medium">Verification Data (Listers)</p>
           <ul className="list-disc ml-6 mb-2">
             <li>Identification documents</li>
             <li>Profile images</li>
@@ -108,7 +108,7 @@ const PrivacyPolicy = () => {
           </h2>
           <p>
             Personal data may be shared with relevant parties where necessary,
-            including agents, property owners, service providers, and regulatory
+            including listers, property owners, service providers, and regulatory
             authorities. Such sharing is limited to what is required for service
             delivery, compliance, and platform protection.
           </p>

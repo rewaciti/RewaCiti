@@ -14,8 +14,8 @@ import { FiCheckCircle, FiClock, FiShield } from "react-icons/fi";
 import { hasAgentSession } from "@/shared/lib/agentSession";
 
 const AGENT_ROLE_OPTIONS = [
-  { label: "Real Estate Agent / Broker", value: "Real Estate Agent" },
   { label: "Property Owner / Landlord", value: "Property Owner / Landlord" },
+  { label: "Real Estate Agent / Broker", value: "Real Estate Agent" },
   { label: "Caretaker / Facility Manager", value: "Caretaker" },
   { label: "Property Developer / Builder", value: "Developer" },
   { label: "Other", value: "Other" },
@@ -39,7 +39,7 @@ const ListPropertyPage: React.FC = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [agentRole, setAgentRole] = useState("Real Estate Agent");
+  const [agentRole, setAgentRole] = useState("Property Owner / Landlord");
   const [listingPurpose, setListingPurpose] = useState("");
   const [location, setLocation] = useState("");
   const [message, setMessage] = useState("");
@@ -57,7 +57,7 @@ const ListPropertyPage: React.FC = () => {
         setName(parsed.name || "");
         setEmail(parsed.email || "");
         setPhone(parsed.phone || "");
-        setAgentRole(parsed.agentRole || "Real Estate Agent");
+        setAgentRole(parsed.agentRole || "Property Owner / Landlord");
         setListingPurpose(parsed.listingPurpose || "");
         setLocation(parsed.location || "");
         setMessage(parsed.message || "");
@@ -92,7 +92,7 @@ const ListPropertyPage: React.FC = () => {
           });
         }
       } catch (error) {
-        console.error("Failed to fetch profile for become a agent form:", error);
+        console.error("Failed to fetch profile for lister application form:", error);
       }
     };
 
@@ -137,7 +137,7 @@ const ListPropertyPage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Approving it in SabiFlow invites them to the agent portal
+      // Approving it in SabiFlow invites them to the lister portal
       const reply = await requestsAPI.agentApplication(
         {
           name: name.trim(),
@@ -157,7 +157,7 @@ const ListPropertyPage: React.FC = () => {
       noteTestMode(reply);
       toast.success(
         <div className="whitespace-pre-wrap">
-          Agent request submitted successfully!
+          Listing application submitted successfully!
           <br />A member of our team will contact you shortly to verify your profile.
         </div>
       );
@@ -166,7 +166,7 @@ const ListPropertyPage: React.FC = () => {
       setName("");
       setEmail("");
       setPhone("");
-      setAgentRole("Real Estate Agent");
+      setAgentRole("Property Owner / Landlord");
       setListingPurpose("");
       setLocation("");
       setMessage("");
@@ -177,7 +177,7 @@ const ListPropertyPage: React.FC = () => {
           name: "",
           email: "",
           phone: "",
-          agentRole: "Real Estate Agent",
+          agentRole: "Property Owner / Landlord",
           listingPurpose: "",
           location: "",
           message: "",
@@ -185,7 +185,7 @@ const ListPropertyPage: React.FC = () => {
         })
       );
     } catch (error) {
-      console.error("Error submitting agent request:", error);
+      console.error("Error submitting lister application:", error);
       toast.error(errorMessage(error, "Failed to submit request. Please try again."));
     } finally {
       setIsSubmitting(false);
@@ -201,24 +201,24 @@ const ListPropertyPage: React.FC = () => {
     Boolean(listingPurpose) &&
     Boolean(location.trim());
 
-  const agentPortalHref = hasAgentToken ? "/agents" : "/agents/login";
-  const agentPortalLabel = hasAgentToken ? "Go to agent portal" : "Sign in to agent portal";
-  const agentPortalButtonClass =
+  const listerPortalHref = hasAgentToken ? "/listers" : "/listers/login";
+  const listerPortalLabel = hasAgentToken ? "Go to lister portal" : "Sign in to lister portal";
+  const listerPortalButtonClass =
     "inline-flex w-full items-center justify-center rounded-lg bg-[#703BF7] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5c2fe0] dark:bg-brand-light dark:text-black dark:hover:bg-[#a886ff]";
 
-  const renderAgentPortalMobileBar = () => (
+  const renderListerPortalMobileBar = () => (
     <div className="sticky bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-[#1A1A1A] lg:hidden">
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">
-            Already approved as a agent?
+            Already approved as a lister?
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400">
             Manage listings, visits, leads, and your profile.
           </p>
         </div>
-        <Link to={agentPortalHref} className={`${agentPortalButtonClass} sm:w-auto`}>
-          {agentPortalLabel}
+        <Link to={listerPortalHref} className={`${listerPortalButtonClass} sm:w-auto`}>
+          {listerPortalLabel}
         </Link>
       </div>
     </div>
@@ -303,7 +303,7 @@ const ListPropertyPage: React.FC = () => {
                   I am a...
                 </label>
                 <CustomDropdown
-                  placeholder="Select Agent Role"
+                  placeholder="Select your role"
                   value={agentRole}
                   options={AGENT_ROLE_OPTIONS}
                   onChange={(val) => setAgentRole(val)}
@@ -345,7 +345,7 @@ const ListPropertyPage: React.FC = () => {
               </label>
               <textarea
                 rows={4}
-                placeholder="Tell us a bit about yourself and your experience as a agent."
+                placeholder="Tell us a bit about yourself and your property listing experience."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-[#703BF7] focus:outline-none dark:border-white/15 dark:bg-black/30 dark:text-white"
@@ -399,13 +399,13 @@ const ListPropertyPage: React.FC = () => {
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             <div className="hidden rounded-2xl border border-[#703BF7]/20 bg-[#703BF7]/5 p-5 dark:border-brand-light/20 dark:bg-[#703BF7]/10 lg:block">
               <p className="mb-1 text-sm font-semibold text-gray-900 dark:text-white">
-                Already approved as a agent?
+                Already approved as a lister?
               </p>
               <p className="mb-4 text-sm leading-6 text-gray-600 dark:text-gray-400">
-                Open the agent portal to manage listings, visits, leads, and your profile.
+                Open the lister portal to manage listings, visits, enquiries, and your profile.
               </p>
-              <Link to={agentPortalHref} className={agentPortalButtonClass}>
-                {agentPortalLabel}
+              <Link to={listerPortalHref} className={listerPortalButtonClass}>
+                {listerPortalLabel}
               </Link>
             </div>
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1A1A1A]">
@@ -437,7 +437,7 @@ const ListPropertyPage: React.FC = () => {
           </div>
         </div>
       </main>
-      {renderAgentPortalMobileBar()}
+      {renderListerPortalMobileBar()}
       <Footer />
     </div>
   );

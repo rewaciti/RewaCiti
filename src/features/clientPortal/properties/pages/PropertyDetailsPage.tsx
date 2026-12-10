@@ -1276,15 +1276,15 @@ function PropertyDetails() {
                 </h2>
                 <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                   {sameAgentOnly
-                    ? `Other listings posted by the same agent as ${property.name}.`
+                    ? `Other listings posted by the same lister as ${property.name}.`
                     : `Similar ${property.category}s in ${property.location.city}.`}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-4">
-                {/* RewaCiti's own listings have no agent */}
+                {/* RewaCiti's own listings have no external lister */}
                 {property.agentId && (
                   <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-300">
-                    Same agent
+                    Same lister
                     <button
                       type="button"
                       role="switch"
@@ -1359,7 +1359,7 @@ function PropertyDetails() {
             {!relatedPropertiesLoading && relatedProperties.length === 0 && (
               <p className="text-gray-500">
                 {sameAgentOnly
-                  ? "No properties from this agent were found."
+                  ? "No properties from this lister were found."
                   : "No related properties found at the moment."}
               </p>
             )}

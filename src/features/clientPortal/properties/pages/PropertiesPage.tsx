@@ -965,7 +965,7 @@ function PropertySearchSection() {
                   Have a property to list?
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-gray-700 dark:text-gray-400">
-                  Are you a landlord, property owner, or agent? Reach thousands of verified
+                  Are you a landlord, property owner, or lister? Reach thousands of verified
                   tenants, professionals, and buyers by listing your property on RewaCiti.
                 </p>
               </div>

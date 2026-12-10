@@ -29,14 +29,14 @@ import PropertyFeatureIconsPage from "../features/clientPortal/properties/pages/
 import ListPropertyPage from "../features/clientPortal/properties/pages/ListPropertyPage";
 import RequestPropertyPage from "../features/clientPortal/properties/pages/RequestPropertyPage";
 import CoRentPage from "../features/clientPortal/properties/pages/CoRentPage";
-import AgentLoginPage from "../features/agentPortal/auth/pages/AgentLoginPage";
-import AgentForgotPasswordPage from "../features/agentPortal/auth/pages/AgentForgotPasswordPage";
-import AgentDashboardPage from "../features/agentPortal/dashboard/pages/AgentDashboardPage";
-import AgentListingsPage from "../features/agentPortal/listings/pages/AgentListingsPage";
-import AgentLeadsPage from "../features/agentPortal/leads/pages/AgentLeadsPage";
-import AgentVisitsPage from "../features/agentPortal/visits/pages/AgentVisitsPage";
-import AgentEarningsPage from "../features/agentPortal/earnings/pages/AgentEarningsPage";
-import AgentProfilePage from "../features/agentPortal/profile/pages/AgentProfilePage";
+import ListerLoginPage from "../features/listerPortal/auth/pages/ListerLoginPage";
+import ListerForgotPasswordPage from "../features/listerPortal/auth/pages/ListerForgotPasswordPage";
+import ListerDashboardPage from "../features/listerPortal/dashboard/pages/ListerDashboardPage";
+import ListerListingsPage from "../features/listerPortal/listings/pages/ListerListingsPage";
+import ListerLeadsPage from "../features/listerPortal/leads/pages/ListerLeadsPage";
+import ListerVisitsPage from "../features/listerPortal/visits/pages/ListerVisitsPage";
+import ListerEarningsPage from "../features/listerPortal/earnings/pages/ListerEarningsPage";
+import ListerProfilePage from "../features/listerPortal/profile/pages/ListerProfilePage";
 
 
 
@@ -90,22 +90,30 @@ function App() {
           <Route path="/auth/google" element={<GoogleCallback />} />
           <Route path="/auth/profile" element={<AccountPage />} />
           <Route path="/auth/profile/settings" element={<Profile />} />
-          <Route path="/agent/login" element={<AgentLoginPage />} />
-          <Route path="/agent/forgot-password" element={<AgentForgotPasswordPage />} />
-          <Route path="/agent/listings/*" element={<AgentListingsPage />} />
-          <Route path="/agent/leads/*" element={<AgentLeadsPage />} />
-          <Route path="/agent/visits/*" element={<AgentVisitsPage />} />
-          <Route path="/agent/earnings/*" element={<AgentEarningsPage />} />
-          <Route path="/agent/profile" element={<AgentProfilePage />} />
-          <Route path="/agent/*" element={<AgentDashboardPage />} />
-          <Route path="/agents/login" element={<AgentLoginPage />} />
-          <Route path="/agents/forgot-password" element={<AgentForgotPasswordPage />} />
-          <Route path="/agents/listings/*" element={<AgentListingsPage />} />
-          <Route path="/agents/leads/*" element={<AgentLeadsPage />} />
-          <Route path="/agents/visits/*" element={<AgentVisitsPage />} />
-          <Route path="/agents/earnings/*" element={<AgentEarningsPage />} />
-          <Route path="/agents/profile" element={<AgentProfilePage />} />
-          <Route path="/agents/*" element={<AgentDashboardPage />} />
+          <Route path="/listers/login" element={<ListerLoginPage />} />
+          <Route path="/listers/forgot-password" element={<ListerForgotPasswordPage />} />
+          <Route path="/listers/listings/*" element={<ListerListingsPage />} />
+          <Route path="/listers/leads/*" element={<ListerLeadsPage />} />
+          <Route path="/listers/visits/*" element={<ListerVisitsPage />} />
+          <Route path="/listers/earnings/*" element={<ListerEarningsPage />} />
+          <Route path="/listers/profile" element={<ListerProfilePage />} />
+          <Route path="/listers/*" element={<ListerDashboardPage />} />
+          <Route path="/agent/login" element={<ListerLoginPage />} />
+          <Route path="/agent/forgot-password" element={<ListerForgotPasswordPage />} />
+          <Route path="/agent/listings/*" element={<ListerListingsPage />} />
+          <Route path="/agent/leads/*" element={<ListerLeadsPage />} />
+          <Route path="/agent/visits/*" element={<ListerVisitsPage />} />
+          <Route path="/agent/earnings/*" element={<ListerEarningsPage />} />
+          <Route path="/agent/profile" element={<ListerProfilePage />} />
+          <Route path="/agent/*" element={<ListerDashboardPage />} />
+          <Route path="/agents/login" element={<ListerLoginPage />} />
+          <Route path="/agents/forgot-password" element={<ListerForgotPasswordPage />} />
+          <Route path="/agents/listings/*" element={<ListerListingsPage />} />
+          <Route path="/agents/leads/*" element={<ListerLeadsPage />} />
+          <Route path="/agents/visits/*" element={<ListerVisitsPage />} />
+          <Route path="/agents/earnings/*" element={<ListerEarningsPage />} />
+          <Route path="/agents/profile" element={<ListerProfilePage />} />
+          <Route path="/agents/*" element={<ListerDashboardPage />} />
           <Route path="/AllComments" element={<AllComments />} />
           <Route path="/AllFAQs" element={<AllFAQs />} />
           <Route path="/About" element={<About />} />
