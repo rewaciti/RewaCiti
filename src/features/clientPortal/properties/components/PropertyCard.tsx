@@ -423,14 +423,14 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
               ))}
           </div>
 
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
-            <p className="min-w-0 text-lg font-bold tracking-tight text-gray-900 dark:text-white">
+          <div className="mt-2 flex flex-nowrap items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-base font-bold tracking-tight text-gray-900 dark:text-white sm:text-lg">
               ₦{formatCurrency(property.pricing.total)}
               {periodLabel && (
                 <span className="ml-1 text-sm font-semibold">{periodLabel}</span>
               )}
             </p>
-            <span className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-[#d6c6ff] bg-[#eee8ff] px-3 py-1.5 text-sm font-semibold text-[#5423c5] dark:border-[#703BF7]/40 dark:bg-[#703BF7]/15 dark:text-[#d4c2ff]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#d6c6ff] bg-[#eee8ff] px-2 py-1 text-xs font-semibold whitespace-nowrap text-[#5423c5] dark:border-[#703BF7]/40 dark:bg-[#703BF7]/15 dark:text-[#d4c2ff]">
               <FaHome />
               {property.category}
             </span>
