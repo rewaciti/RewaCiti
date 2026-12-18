@@ -331,8 +331,8 @@ const ListerBookInspectionModal = ({ property, open, onOpenChange, onBooked }: L
                 <label className="grid min-w-0 gap-1.5 text-[13px] font-medium">Phone<input required type="tel" value={guestPhone} onChange={(event) => setGuestPhone(event.target.value)} placeholder="+234..." autoComplete="tel" className="min-h-11 w-full rounded-[5px] border border-gray-300 bg-white px-3 text-[13px] outline-none placeholder:text-gray-500 focus:border-[#703BF7] focus:ring-[3px] focus:ring-[#703BF7]/15 dark:border-white/15 dark:bg-[#101010] dark:text-white" /></label>
               </section>
 
-              <label className="flex items-start gap-2.5 text-xs leading-normal text-gray-500 [&_a]:font-semibold [&_a]:text-[#703BF7] [&_a]:underline dark:text-gray-400 dark:[&_a]:text-[#B79BFF]">
-                <input className="mt-0.5 h-[22px] w-[22px] shrink-0 accent-[#703BF7]" type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} required />
+              <label className="flex items-center gap-2.5 text-center text-xs leading-normal text-gray-500 [&_a]:font-semibold [&_a]:text-[#703BF7] [&_a]:underline dark:text-gray-400 dark:[&_a]:text-[#B79BFF]">
+                <input className="h-[22px] w-[22px] shrink-0 accent-[#703BF7]" type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} required />
                 <span>{consentText || "I agree that my details can be used to reply to this request."}</span>
               </label>
             </div>

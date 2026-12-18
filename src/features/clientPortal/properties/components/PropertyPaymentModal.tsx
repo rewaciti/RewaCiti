@@ -19,7 +19,7 @@ import { Link } from "react-router";
 const SERIF = { fontFamily: '"Fraunces", "Playfair Display", Georgia, serif' };
 
 const inputClass =
-  "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#703BF7] focus:ring-2 focus:ring-[#703BF7]/15 dark:border-white/15 dark:bg-[#101010] dark:text-white";
+  "w-full rounded-xl border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#703BF7] focus:ring-2 focus:ring-[#703BF7]/15 dark:border-white/15 dark:bg-[#101010] dark:text-white";
 const labelClass = "mb-1.5 block text-sm font-medium text-gray-900 dark:text-white";
 const boxClass = "rounded-2xl bg-gray-100 p-4 dark:bg-white/5";
 const mutedClass = "text-gray-600 dark:text-gray-400";
@@ -413,7 +413,7 @@ const PropertyPaymentModal: React.FC<PropertyPaymentModalProps> = ({
                 <label className="flex cursor-pointer items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
                   <input
                     type="checkbox"
-                    className="mt-0.5 h-4 w-4 cursor-pointer accent-[#703BF7]"
+                    className="h-4 w-4 shrink-0 cursor-pointer accent-[#703BF7]"
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
                     required

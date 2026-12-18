@@ -434,8 +434,8 @@ const BookInspectionModal = ({ property, open, onOpenChange }: BookInspectionMod
                 </p>
               </section>
 
-              <label className="flex items-start gap-2.5 text-xs leading-normal text-gray-500 [&_a]:font-semibold [&_a]:text-[#703BF7] [&_a]:underline dark:text-gray-400 dark:[&_a]:text-[#B79BFF]">
-                <input className="mt-0.5 h-[22px] w-[22px] shrink-0 accent-[#703BF7]" type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} required />
+              <label className="flex items-center gap-2.5 text-center text-xs leading-normal text-gray-500 [&_a]:font-semibold [&_a]:text-[#703BF7] [&_a]:underline dark:text-gray-400 dark:[&_a]:text-[#B79BFF]">
+                <input className="h-[22px] w-[22px] shrink-0 accent-[#703BF7]" type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} required />
                 <span>
                   I agree with the{" "}
                   <Link to="/terms" target="_blank" rel="noreferrer" className={linkClass}>Terms</Link>

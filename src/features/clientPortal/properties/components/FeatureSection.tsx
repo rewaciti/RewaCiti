@@ -24,7 +24,7 @@ export default function FeatureSection({
   const hasMore = items.length > limit || extraItems.length > 0;
 
   return (
-    <section className="border-t border-gray-200 py-7 first:border-t-0 first:pt-0 dark:border-white/10">
+    <section className="border-t border-gray-600/50 py-7 first:border-t-0 first:pt-0 dark:border-white/10">
       <h2 className="mb-4 text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
         {title}
       </h2>
