@@ -36,6 +36,7 @@ const company = [
   { label: "About", to: "/About" },
   { label: "Contact", to: "/Contact" },
   { label: "FAQ", to: "/#faq" },
+  { label: "Blog", to: "/blog" },
 ];
 
 function Footer() {
