@@ -219,7 +219,7 @@ export function PropertyDetailsSkeleton() {
             </div>
             <Skeleton className="hidden h-10 w-24 shrink-0 rounded-lg md:block" />
           </div>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
             <PropertyCardSkeleton />
             <PropertyCardSkeleton />
             <PropertyCardSkeleton />
