@@ -83,6 +83,7 @@ const locationText = (address: string, landmark?: string) =>
 // With fewer photos it falls back to a simpler layout so there are no holes.
 const tileClass = (index: number, total: number) => {
   if (total === 1) return "col-span-4 row-span-2";
+  if (total === 5) return index === 0 ? "col-span-2 row-span-2" : "col-span-1 row-span-1";
   if (total === 4) {
     if (index === 0) return "col-span-2 row-span-2";
     if (index === 3) return "col-span-2 row-span-1";
@@ -235,7 +236,7 @@ function PropertyDetails() {
       label: `Property photo ${index + 1}`,
     })),
   ];
-  const tiles = images.slice(0, 4);
+  const tiles = images.slice(0, 5);
 
   const hasBedrooms = !!property && property.bedrooms !== 0;
   const hasBathrooms = !!property && property.bathrooms > 0;
