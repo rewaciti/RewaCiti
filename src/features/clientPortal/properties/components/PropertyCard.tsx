@@ -376,7 +376,17 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
 
       {/* Details */}
       <div className="flex flex-col flex-1 p-4 sm:p-5">
-        <h3 className="text-lg font-semibold leading-snug line-clamp-2">
+        {/* Price */}
+        <p className="text-2xl font-extrabold tracking-tight text-[#5423c5] dark:text-[#c4a8ff]">
+          ₦{formatCurrency(property.pricing.total)}
+          {periodLabel && (
+            <span className="ml-1.5 text-sm font-semibold text-gray-600 dark:text-gray-300">
+              {periodLabel}
+            </span>
+          )}
+        </p>
+
+        <h3 className="mt-1.5 text-lg font-semibold leading-snug line-clamp-2">
           {property.name}
         </h3>
 
@@ -423,18 +433,15 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
               ))}
           </div>
 
-          <div className="mt-2 flex flex-nowrap items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-base font-bold tracking-tight text-gray-900 dark:text-white sm:text-lg">
-              ₦{formatCurrency(property.pricing.total)}
-              {periodLabel && (
-                <span className="ml-1 text-sm font-semibold">{periodLabel}</span>
-              )}
-            </p>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#d6c6ff] bg-[#eee8ff] px-2 py-1 text-xs font-semibold whitespace-nowrap text-[#5423c5] dark:border-[#703BF7]/40 dark:bg-[#703BF7]/15 dark:text-[#d4c2ff]">
-              <FaHome />
-              {property.category}
-            </span>
-          </div>
+          {/* Category */}
+          {property.category && (
+            <div className="mt-3 flex justify-end">
+              <span className="inline-flex items-center gap-2 rounded-xl bg-[#703BF7] px-3.5 py-2 text-sm font-bold text-white shadow-sm">
+                <FaHome size={16} />
+                {property.category}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </div>
