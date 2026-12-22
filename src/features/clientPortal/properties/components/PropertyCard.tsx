@@ -276,7 +276,7 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
               alt={`${property.name} ${idx + 1}`}
               loading="lazy"
               decoding="async"
-              className="w-full aspect-4/3 object-cover shrink-0 bg-gray-200 dark:bg-neutral-800"
+              className="w-full aspect-16/10 object-cover shrink-0 bg-gray-200 dark:bg-neutral-800"
               draggable={false}
             />
           ))}
@@ -375,18 +375,18 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
       </div>
 
       {/* Details */}
-      <div className="flex flex-col flex-1 p-4 sm:p-5">
+      <div className="flex flex-col flex-1 p-3 sm:p-4">
         {/* Price */}
-        <p className="text-2xl font-extrabold tracking-tight text-[#5423c5] dark:text-[#c4a8ff]">
+        <p className="text-xl font-extrabold tracking-tight text-[#5423c5] dark:text-[#c4a8ff]">
           ₦{formatCurrency(property.pricing.total)}
           {periodLabel && (
-            <span className="ml-1.5 text-sm font-semibold text-gray-600 dark:text-gray-300">
+            <span className="ml-1 text-xs font-semibold text-gray-600 dark:text-gray-300">
               {periodLabel}
             </span>
           )}
         </p>
 
-        <h3 className="mt-1.5 text-lg font-semibold leading-snug line-clamp-2">
+        <h3 className="mt-1 text-base font-semibold leading-snug line-clamp-1">
           {property.name}
         </h3>
 
@@ -395,7 +395,7 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="mt-2 flex items-center gap-2 w-fit text-sm text-gray-500 dark:text-gray-400 hover:text-[#703BF7] dark:hover:text-[#703BF7] transition-colors"
+          className="mt-1 flex items-center gap-1.5 w-fit text-xs text-gray-500 dark:text-gray-400 hover:text-[#703BF7] dark:hover:text-[#703BF7] transition-colors"
         >
           <LuMapPin size={18} className="shrink-0" />
           <span>{addressOf(property)}</span>
@@ -405,23 +405,23 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{blurb}</p>
         )}
 
-        <div className="mt-auto pt-4">
-          <div className="border-t border-purple-100 dark:border-gray-600/30 pt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600 dark:text-gray-300">
+        <div className="mt-auto pt-2">
+          <div className="border-t border-purple-100 dark:border-gray-600/30 pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600 dark:text-gray-300">
             {bedrooms > 0 && (
               <span className="inline-flex items-center gap-1.5">
-                <LuBedDouble size={18} />
+                <LuBedDouble size={14} />
                 {bedrooms} {bedrooms === 1 ? "bed" : "beds"}
               </span>
             )}
             {bathrooms > 0 && (
               <span className="inline-flex items-center gap-1.5">
-                <LuBath size={18} />
+                <LuBath size={14} />
                 {bathrooms} {bathrooms === 1 ? "bath" : "baths"}
               </span>
             )}
             {roomType && (
               <span className="inline-flex items-center gap-1.5">
-                <LuUsers size={18} />
+                <LuUsers size={14} />
                 {roomType}
               </span>
             )}
@@ -435,9 +435,9 @@ function PropertyCard({ property, featured }: PropertyCardProps) {
 
           {/* Category */}
           {property.category && (
-            <div className="mt-3 flex justify-end">
-              <span className="inline-flex items-center gap-2 rounded-xl bg-[#703BF7] px-3.5 py-2 text-sm font-bold text-white shadow-sm">
-                <FaHome size={16} />
+            <div className="mt-2 flex justify-end">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#703BF7] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
+                <FaHome size={12} />
                 {property.category}
               </span>
             </div>
