@@ -5,11 +5,11 @@ import FAQSection from "../../features/clientPortal/faq/components/FAQSection";
 import Footer from "@/shared/components/Layout/Footer";
 import { Link, useNavigate } from "react-router";
 import { FiSearch, FiArrowRight } from "react-icons/fi";
-import CommentSection from "../../features/clientPortal/comments/components/CommentSection";
 import useScrollToHash from "@/shared/hooks/useScrollToHash";
 import { Helmet } from "react-helmet-async";
 import CustomDropdown from "@/shared/components/CustomDropdown";
 import { usePropertyStore } from "@/shared/store/usePropertyStore";
+import type { Step } from "@/types";
 
 // Same container as the Navbar, Footer and every inner page.
 const PAGE_CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
@@ -60,6 +60,82 @@ const services = [
     to: "/Service#marketing",
   },
 ];
+
+const stepsData: Step[] = [
+  {
+    id: 1,
+    step: "Step 01",
+    title: "Discover a World of Possibilities",
+    description:
+      "Your journey begins with exploring our carefully curated property listings. Use our intuitive search tools to filter properties based on your preferences.",
+  },
+  {
+    id: 2,
+    step: "Step 02",
+    title: "Narrowing Down Your Choices",
+    description:
+      "Once you've found properties that catch your eye, make a shortlist. This allows you to compare and revisit your favorites as you make your decision.",
+  },
+  {
+    id: 3,
+    step: "Step 03",
+    title: "Personalized Guidance",
+    description:
+      "Have questions about a property or need more information? Our dedicated team of real estate experts is just a call or message away.",
+  },
+  {
+    id: 4,
+    step: "Step 04",
+    title: "See It for Yourself",
+    description:
+      "Arrange viewings of the properties you're interested in. We'll coordinate with the property owners and accompany you to get a firsthand look at your potential new home.",
+  },
+  {
+    id: 5,
+    step: "Step 05",
+    title: "Making Informed Decisions",
+    description:
+      "Before making an offer, our team will assist you with due diligence, including property inspections, legal checks, and market analysis. We want you to be fully informed.",
+  },
+  {
+    id: 6,
+    step: "Step 06",
+    title: "Getting the Best Deal",
+    description:
+      "We'll help you negotiate the best terms and prepare your offer. Our goal is to secure the property at the right price and on favorable terms.",
+  },
+];
+
+function StepCard({ item }: { item: Step }) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const isLong = item.description.length > 80;
+
+  return (
+    <article className="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#1A1A1A]">
+      <span className="mb-4 inline-flex w-fit rounded-full bg-[#703BF7]/10 px-3 py-1 text-xs font-semibold text-[#703BF7] dark:bg-[#703BF7]/25 dark:text-white">
+        {item.step}
+      </span>
+      <h3 className="mb-2 text-xl font-semibold leading-snug text-gray-900 dark:text-white">
+        {item.title}
+      </h3>
+      <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+        {isExpanded || !isLong
+          ? item.description
+          : `${item.description.substring(0, 80)}... `}
+        {isLong && (
+          <button
+            type="button"
+            onClick={() => setIsExpanded((value) => !value)}
+            aria-expanded={isExpanded}
+            className="ml-1 inline-block cursor-pointer text-xs font-semibold text-[#703BF7] hover:underline dark:text-[#a98bff]"
+          >
+            {isExpanded ? "Show less" : "Show more"}
+          </button>
+        )}
+      </p>
+    </article>
+  );
+}
 
 function Home() {
   useScrollToHash();
@@ -271,8 +347,25 @@ function Home() {
         <PropertySection />
       </section>
 
-      <section id="testimonials" className="scroll-mt-24 py-14 sm:py-20">
-        <CommentSection />
+      <section id="process" className="scroll-mt-24 py-14 sm:py-20">
+        <div className={PAGE_CONTAINER}>
+          <div className="mb-8 max-w-2xl space-y-3 sm:mb-10">
+            <h2
+              style={SERIF}
+              className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white"
+            >
+              Navigating the RewaCiti Experience
+            </h2>
+            <p className="text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400">
+              At RewaCiti, we've designed a straightforward process to help you find and purchase your dream property with ease. Here's a step-by-step guide to how it all works.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {stepsData.map((item) => (
+              <StepCard key={item.id} item={item} />
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="faq" className="scroll-mt-24 bg-gray-200 py-14 dark:bg-black/50 sm:py-20">

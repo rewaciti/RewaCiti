@@ -6,7 +6,7 @@ export function PropertyCardSkeleton() {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white/90 text-gray-900 dark:border-gray-600/30 dark:bg-[#1A1A1A]">
       <div className="relative">
-        <Skeleton className="aspect-4/3 w-full rounded-none" />
+        <Skeleton className="aspect-16/10 w-full rounded-none" />
         <div className="pointer-events-none absolute inset-0 z-1 bg-black/5" />
         <div className="absolute left-3 right-24 top-3 flex gap-2">
           <Skeleton className="h-7 w-20 rounded-full" />
@@ -26,23 +26,20 @@ export function PropertyCardSkeleton() {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <Skeleton className="h-6 w-3/4 max-w-full" />
-        <Skeleton className="mt-3 h-5 w-2/3 max-w-full" />
-        <div className="mt-2 space-y-1.5">
-          <Skeleton className="h-3 w-full" />
-          <Skeleton className="h-3 w-2/3" />
-        </div>
+        <Skeleton className="mt-1 h-4 w-2/3 max-w-full" />
+        <Skeleton className="mt-1 h-3 w-4/5 max-w-full" />
+        <Skeleton className="mt-1 h-3 w-2/3 max-w-full" />
 
-        <div className="mt-auto pt-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-purple-100 pt-3 dark:border-gray-600/30">
-            <Skeleton className="h-5 w-14" />
-            <Skeleton className="h-5 w-14" />
-            <Skeleton className="h-5 w-24" />
+        <div className="mt-auto pt-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-purple-100 pt-2 dark:border-gray-600/30">
+            <Skeleton className="h-4 w-14" />
+            <Skeleton className="h-4 w-14" />
+            <Skeleton className="h-4 w-20" />
           </div>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
-            <Skeleton className="h-8 w-40 max-w-full" />
-            <Skeleton className="h-8 w-28 rounded-xl" />
+          <div className="mt-2 flex justify-end">
+            <Skeleton className="h-6 w-28 rounded-lg" />
           </div>
         </div>
       </div>
