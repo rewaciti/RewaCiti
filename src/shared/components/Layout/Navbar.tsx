@@ -176,8 +176,8 @@ const Navbar = () => {
         <hr className="h-px w-full border-0 bg-gray-600" />
       </div>
 
-      {/* MAIN NAVBAR: sticky, stays pinned once you scroll past the top bar */}
-      <header className="sticky top-0 z-50 border-b border-gray-400 bg-gray-300 text-gray-900 shadow-sm dark:border-gray-700 dark:bg-[#1A1A1A] dark:text-white">
+      {/* MAIN NAVBAR */}
+      <header className="relative z-50 border-b border-gray-400 bg-gray-300 text-gray-900 shadow-sm dark:border-gray-700 dark:bg-[#1A1A1A] dark:text-white">
         <div className={PAGE_CONTAINER}>
           <div className="flex h-16 items-center justify-between gap-4 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr]">
             {/* Logo stays at the left on desktop. */}
